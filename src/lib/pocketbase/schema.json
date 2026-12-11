@@ -1,0 +1,2265 @@
+{
+  "generatedAt": "2026-11-18T12:43:58.144Z",
+  "collections": [
+    {
+      "name": "users",
+      "type": "auth",
+      "apiRules": {
+        "list": "@request.auth.id != ''",
+        "view": "@request.auth.id != ''",
+        "create": "@request.auth.role = 'admin'",
+        "update": "@request.auth.id != ''",
+        "delete": "@request.auth.id != '' && @request.auth.role = 'admin'"
+      },
+      "fields": [
+        {
+          "name": "name",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "avatar",
+          "type": "file",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        },
+        {
+          "name": "role",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["operador", "supervisor", "admin", "lider"]
+        },
+        {
+          "name": "regioes",
+          "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "funcao",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["VARE", "VAREXT", "VARC", "VCORP", "ESPECIALISTA", "VENDEDOR_EXTERNO", "ATACADO"]
+        },
+        {
+          "name": "telefone",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "last_seen",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "ativo",
+          "type": "bool",
+          "required": false,
+          "system": false
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX `idx_tokenKey__pb_users_auth_` ON `users` (`tokenKey`)",
+        "CREATE UNIQUE INDEX `idx_email__pb_users_auth_` ON `users` (`email`) WHERE `email` != ''",
+        "CREATE INDEX `idx_users_last_seen` ON `users` (last_seen)"
+      ]
+    },
+    {
+      "name": "clientes",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != ''",
+        "view": "@request.auth.id != ''",
+        "create": "@request.auth.id != ''",
+        "update": "@request.auth.id != ''",
+        "delete": "@request.auth.role = 'admin'"
+      },
+      "fields": [
+        {
+          "name": "codigo",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "nome",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "cpf_cnpj",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "telefone",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "whatsapp",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "telefone_invalido",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "regiao",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "vendedor",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "segmento",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "endereco",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "ultima_compra",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "valor_ultima_compra",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "toneladas_historico",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "valor_historico",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "compras_count",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "dias_sem_faturar",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "faixa",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["60_89", "90_plus", "recente"]
+        },
+        {
+          "name": "score",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "estado",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": [
+            "na_base",
+            "reservado",
+            "em_atendimento",
+            "reativado",
+            "reagendado",
+            "contatado",
+            "compra_terceiros",
+            "nao_quer_negociar",
+            "duplicado",
+            "sem_contato",
+            "ativo_fora_base",
+            "restricao_financeira"
+          ]
+        },
+        {
+          "name": "operador",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "lock_timestamp",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "reagendado_para",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "reagendado_operador",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "tentativas_sem_contato",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "ciclos_followup",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "quarentena_ate",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "pedido_reativacao",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "pedido_confirmado",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "origem",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["importacao", "manual"]
+        },
+        {
+          "name": "duplicado_de_codigo",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "notas",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "rascunho_respostas",
+          "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        },
+        {
+          "name": "ultimo_faturamento_data",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "fat_12m_reais",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "peso_nf_tonelagem",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "ultimo_pedido_numero",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "ultimo_pedido_data",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "canal",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "margem_media_perc",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "margem_reais",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "frequencia_compras_12m",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "tipo_vendedor",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "gatilhos_fechamento",
+          "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "prioridade_transferencia",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "ativo_fora_base",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "motivo_ativo_fora_base",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "base_categoria",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["normal", "cliente_final", "atacado_fora_mapa"]
+        },
+        {
+          "name": "sem_dono_equipe",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "ddd_telefone",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "reativado_em",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "standby_ate",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "pedido_em_aberto",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "status_faturamento",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["nenhum", "pendente", "faturado"]
+        },
+        {
+          "name": "data_faturamento",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "valor_faturado",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "numero_nf_fatura",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "operador_reativacao",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "retomada_servida_em",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "merge_em",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "merge_motivo",
+          "type": "text",
+          "required": false,
+          "system": false
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_clientes_codigo ON clientes (codigo)",
+        "CREATE INDEX idx_clientes_estado ON clientes (estado)",
+        "CREATE INDEX idx_clientes_regiao ON clientes (regiao)",
+        "CREATE INDEX idx_clientes_score ON clientes (score DESC)",
+        "CREATE INDEX idx_clientes_operador ON clientes (operador)",
+        "CREATE INDEX `idx_clientes_reagendado_prioridade` ON `clientes` (reagendado_operador, prioridade_transferencia, reagendado_para)",
+        "CREATE INDEX `idx_clientes_ativo_fora_base` ON `clientes` (ativo_fora_base)",
+        "CREATE INDEX `idx_clientes_segmento` ON `clientes` (segmento)",
+        "CREATE INDEX `idx_clientes_vendedor` ON `clientes` (vendedor)",
+        "CREATE INDEX `idx_clientes_dias_sem_faturar` ON `clientes` (dias_sem_faturar)",
+        "CREATE INDEX `idx_clientes_fat_12m` ON `clientes` (fat_12m_reais)",
+        "CREATE INDEX `idx_clientes_base_categoria` ON `clientes` (base_categoria)",
+        "CREATE INDEX `idx_clientes_sem_dono_equipe` ON `clientes` (sem_dono_equipe)",
+        "CREATE INDEX `idx_clientes_ddd_telefone` ON `clientes` (ddd_telefone)",
+        "CREATE INDEX `idx_clientes_standby_ate` ON `clientes` (standby_ate)",
+        "CREATE INDEX `idx_clientes_pedido_em_aberto` ON `clientes` (pedido_em_aberto)",
+        "CREATE INDEX `idx_clientes_status_faturamento` ON `clientes` (status_faturamento)",
+        "CREATE INDEX `idx_clientes_merge_em` ON `clientes` (merge_em)"
+      ]
+    },
+    {
+      "name": "interacoes",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != ''",
+        "view": "@request.auth.id != ''",
+        "create": "@request.auth.id != ''",
+        "update": "@request.auth.id != ''",
+        "delete": "@request.auth.role = 'admin'"
+      },
+      "fields": [
+        {
+          "name": "cliente",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "clientes"
+        },
+        {
+          "name": "operador",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "tipo",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["ligacao", "whatsapp", "email", "status", "nota", "formulario"]
+        },
+        {
+          "name": "conteudo",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "desfecho",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "motivo",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "reagendado_para",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "numero_pedido",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "estado_anterior",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "estado_novo",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_interacoes_cliente ON interacoes (cliente, created DESC)",
+        "CREATE INDEX idx_interacoes_operador ON interacoes (operador)"
+      ]
+    },
+    {
+      "name": "respostas_formulario",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != ''",
+        "view": "@request.auth.id != ''",
+        "create": "@request.auth.id != ''",
+        "update": "@request.auth.id != ''",
+        "delete": "@request.auth.role = 'admin'"
+      },
+      "fields": [
+        {
+          "name": "cliente",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "clientes"
+        },
+        {
+          "name": "interacao",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "interacoes"
+        },
+        {
+          "name": "operador",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "respostas",
+          "type": "json",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "desfecho",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "valor_potencial",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "toneladas_potencial",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "anexos",
+          "type": "file",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        },
+        {
+          "name": "q3_arquivo",
+          "type": "text",
+          "required": false,
+          "system": false
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_respostas_cliente ON respostas_formulario (cliente, created DESC)"
+      ]
+    },
+    {
+      "name": "importacoes",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.role = 'admin' || @request.auth.role = 'supervisor'",
+        "view": "@request.auth.role = 'admin' || @request.auth.role = 'supervisor'",
+        "create": "@request.auth.role = 'admin'",
+        "update": "@request.auth.role = 'admin'",
+        "delete": "@request.auth.role = 'admin'"
+      },
+      "fields": [
+        {
+          "name": "nome_arquivo",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "linhas_total",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "linhas_importadas",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "linhas_atualizadas",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "linhas_rejeitadas",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "reconciliados_faturaram",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "pedidos_validados",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "pedidos_divergentes",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "status",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["processando", "concluida", "erro"]
+        },
+        {
+          "name": "detalhes_erro",
+          "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "divergencias_pedidos",
+          "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "substituicao_total",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "criado_por",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        },
+        {
+          "name": "modo_importacao",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["base_mestre", "faturamento_reconciliacao", "enriquecimento_margem"]
+        },
+        {
+          "name": "matches_nome",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "sem_correspondencia",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "linhas_inalteradas",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "linhas_puladas_ativo_fora_base",
+          "type": "number",
+          "required": false,
+          "system": false
+        }
+      ],
+      "indexes": ["CREATE INDEX idx_importacoes_created ON importacoes (created DESC)"]
+    },
+    {
+      "name": "eventos_log",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != ''",
+        "view": "@request.auth.id != ''",
+        "create": "@request.auth.id != ''",
+        "update": "@request.auth.id != ''",
+        "delete": "@request.auth.role = 'admin'"
+      },
+      "fields": [
+        {
+          "name": "cliente",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "clientes"
+        },
+        {
+          "name": "usuario",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "acao",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "detalhes",
+          "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "ip",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_eventos_cliente ON eventos_log (cliente, created DESC)",
+        "CREATE INDEX idx_eventos_created ON eventos_log (created DESC)"
+      ]
+    },
+    {
+      "name": "configuracoes",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.role = 'admin' || @request.auth.role = 'supervisor'",
+        "view": "@request.auth.role = 'admin' || @request.auth.role = 'supervisor'",
+        "create": "@request.auth.role = 'admin' || @request.auth.role = 'supervisor'",
+        "update": "@request.auth.role = 'admin' || @request.auth.role = 'supervisor'",
+        "delete": "@request.auth.role = 'admin'"
+      },
+      "fields": [
+        {
+          "name": "chave",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "valor",
+          "type": "json",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "descricao",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": ["CREATE UNIQUE INDEX idx_config_chave ON configuracoes (chave)"]
+    },
+    {
+      "name": "regioes",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != \"\"",
+        "view": "@request.auth.id != \"\"",
+        "create": "@request.auth.role = \"admin\" || @request.auth.role = \"supervisor\"",
+        "update": "@request.auth.role = \"admin\" || @request.auth.role = \"supervisor\"",
+        "delete": "@request.auth.role = \"admin\""
+      },
+      "fields": [
+        {
+          "name": "nome",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "ordem",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "ativo",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "vendedor_externo",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "especialista",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "corporativo",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "construcao_civil",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "cidades_rota",
+          "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "atacado_lider",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "atacado_agentes",
+          "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "atacado_ddds",
+          "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "atacado_equipes",
+          "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "municipios_potenciais",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "observacao",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        },
+        {
+          "name": "tipo",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["comercial", "repescagem"]
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_regioes_nome ON regioes (nome)",
+        "CREATE INDEX idx_regioes_ordem ON regioes (ordem)"
+      ]
+    },
+    {
+      "name": "bases_referencia",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.role = 'admin'",
+        "view": "@request.auth.role = 'admin'",
+        "create": "@request.auth.role = 'admin'",
+        "update": "@request.auth.role = 'admin'",
+        "delete": "@request.auth.role = 'admin'"
+      },
+      "fields": [
+        {
+          "name": "nome_arquivo",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "arquivo",
+          "type": "file",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "enviado_por",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "total_linhas",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "colunas_detectadas",
+          "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "amostra_linhas",
+          "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "status",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["aguardando_analise", "em_analise", "mapeado", "arquivado"]
+        },
+        {
+          "name": "notas",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        },
+        {
+          "name": "classificacao",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["margem", "clientes", "faturamento", "outra"]
+        },
+        {
+          "name": "tamanho_bytes",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "analise_abas",
+          "type": "json",
+          "required": false,
+          "system": false
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_bases_referencia_created ON bases_referencia (created DESC)",
+        "CREATE INDEX idx_bases_referencia_status ON bases_referencia (status)"
+      ]
+    },
+    {
+      "name": "titulos_catalogo",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != ''",
+        "view": "@request.auth.id != ''",
+        "create": "@request.auth.role = 'admin'",
+        "update": "@request.auth.role = 'admin'",
+        "delete": "@request.auth.role = 'admin'"
+      },
+      "fields": [
+        {
+          "name": "codigo",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "nome",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "emoji",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "nivel",
+          "type": "select",
+          "required": true,
+          "system": false,
+          "selectValues": ["bronze", "prata", "ouro", "platina", "diamante"]
+        },
+        {
+          "name": "ordem",
+          "type": "number",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "pontos_necessarios",
+          "type": "number",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "descricao",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "categoria",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "cor_hex",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_titulos_codigo ON titulos_catalogo (codigo)",
+        "CREATE INDEX idx_titulos_ordem ON titulos_catalogo (ordem ASC)",
+        "CREATE INDEX idx_titulos_pontos ON titulos_catalogo (pontos_necessarios ASC)"
+      ]
+    },
+    {
+      "name": "conquistas_usuarios",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != ''",
+        "view": "@request.auth.id != ''",
+        "create": "@request.auth.id != ''",
+        "update": "@request.auth.role = 'admin'",
+        "delete": "@request.auth.role = 'admin'"
+      },
+      "fields": [
+        {
+          "name": "usuario",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "titulo",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "titulos_catalogo"
+        },
+        {
+          "name": "pontos_no_momento",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "data_conquista",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_conquistas_user_titulo ON conquistas_usuarios (usuario, titulo)",
+        "CREATE INDEX idx_conquistas_usuario ON conquistas_usuarios (usuario)"
+      ]
+    },
+    {
+      "name": "concursos_sazonais",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != ''",
+        "view": "@request.auth.id != ''",
+        "create": "@request.auth.role = 'admin'",
+        "update": "@request.auth.role = 'admin'",
+        "delete": "@request.auth.role = 'admin'"
+      },
+      "fields": [
+        {
+          "name": "titulo",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "descricao",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "data_inicio",
+          "type": "date",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "data_fim",
+          "type": "date",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "metrica_tipo",
+          "type": "select",
+          "required": true,
+          "system": false,
+          "selectValues": ["conversoes", "toneladas", "atendimentos", "pontos"]
+        },
+        {
+          "name": "meta_quantidade",
+          "type": "number",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "premio_descricao",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "badge_exclusiva_nome",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "badge_exclusiva_emoji",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "status",
+          "type": "select",
+          "required": true,
+          "system": false,
+          "selectValues": ["ativo", "encerrado", "planejado"]
+        },
+        {
+          "name": "vencedor",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "resultado_vencedor",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "criado_por",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_concursos_status ON concursos_sazonais (status)",
+        "CREATE INDEX idx_concursos_periodo ON concursos_sazonais (data_inicio, data_fim)"
+      ]
+    },
+    {
+      "name": "chat_conversas",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != '' && (@request.auth.role = 'admin' || tipo = 'geral' || tipo = 'canal_rota' || participantes ~ @request.auth.id)",
+        "view": "@request.auth.id != '' && (@request.auth.role = 'admin' || tipo = 'geral' || tipo = 'canal_rota' || participantes ~ @request.auth.id)",
+        "create": "@request.auth.id != ''",
+        "update": "@request.auth.id != ''",
+        "delete": "@request.auth.id != '' && tipo != 'geral' && (@request.auth.role = 'admin' || (tipo = 'dm' && participantes ~ @request.auth.id))"
+      },
+      "fields": [
+        {
+          "name": "tipo",
+          "type": "select",
+          "required": true,
+          "system": false,
+          "selectValues": ["geral", "canal_rota", "dm"]
+        },
+        {
+          "name": "titulo",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "regiao_nome",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "regiao",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "regioes"
+        },
+        {
+          "name": "participantes",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "chave_dm",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "ultimo_autor_nome",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "ultima_mensagem_texto",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "ultima_mensagem_tipo",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "ultima_mensagem_data",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "total_mensagens",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        },
+        {
+          "name": "cliente_id",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "responsavel_id",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "status_sdr",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["novo_lead", "transferido", "re_superficie"]
+        },
+        {
+          "name": "transferido_em",
+          "type": "date",
+          "required": false,
+          "system": false
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_chat_conversas_tipo ON chat_conversas (tipo)",
+        "CREATE INDEX idx_chat_conversas_chave_dm ON chat_conversas (chave_dm)",
+        "CREATE INDEX idx_chat_conversas_regiao ON chat_conversas (regiao_nome)",
+        "CREATE INDEX idx_chat_conversas_updated ON chat_conversas (updated DESC)",
+        "CREATE INDEX `idx_chat_conv_status_sdr` ON `chat_conversas` (status_sdr)",
+        "CREATE INDEX `idx_chat_conv_responsavel` ON `chat_conversas` (responsavel_id)"
+      ]
+    },
+    {
+      "name": "chat_mensagens",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != '' && (@request.auth.role = 'admin' || conversa.tipo = 'geral' || conversa.tipo = 'canal_rota' || conversa.participantes ~ @request.auth.id)",
+        "view": "@request.auth.id != '' && (@request.auth.role = 'admin' || conversa.tipo = 'geral' || conversa.tipo = 'canal_rota' || conversa.participantes ~ @request.auth.id)",
+        "create": "@request.auth.id != '' && autor = @request.auth.id",
+        "update": null,
+        "delete": "@request.auth.id != '' && (autor = @request.auth.id || @request.auth.role = 'admin' || (conversa.tipo = 'dm' && conversa.participantes ~ @request.auth.id))"
+      },
+      "fields": [
+        {
+          "name": "conversa",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "chat_conversas"
+        },
+        {
+          "name": "autor",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "autor_nome",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "autor_role",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "texto",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "tipo",
+          "type": "select",
+          "required": true,
+          "system": false,
+          "selectValues": ["normal", "aviso", "notificacao"]
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        },
+        {
+          "name": "direcao",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "metadata",
+          "type": "json",
+          "required": false,
+          "system": false
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_chat_msg_conversa_created ON chat_mensagens (conversa, created ASC)",
+        "CREATE INDEX idx_chat_msg_tipo ON chat_mensagens (tipo)",
+        "CREATE INDEX idx_chat_msg_created ON chat_mensagens (created DESC)"
+      ]
+    },
+    {
+      "name": "chat_leituras",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != '' && usuario = @request.auth.id",
+        "view": "@request.auth.id != '' && usuario = @request.auth.id",
+        "create": "@request.auth.id != '' && usuario = @request.auth.id",
+        "update": "@request.auth.id != '' && usuario = @request.auth.id",
+        "delete": null
+      },
+      "fields": [
+        {
+          "name": "conversa",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "chat_conversas"
+        },
+        {
+          "name": "usuario",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "last_read",
+          "type": "date",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_chat_leituras_conv_user ON chat_leituras (conversa, usuario)",
+        "CREATE INDEX idx_chat_leituras_user ON chat_leituras (usuario)"
+      ]
+    },
+    {
+      "name": "atendimento_funis",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != '' && @request.auth.role = 'admin'",
+        "view": "@request.auth.id != '' && @request.auth.role = 'admin'",
+        "create": "@request.auth.id != '' && @request.auth.role = 'admin'",
+        "update": "@request.auth.id != '' && @request.auth.role = 'admin'",
+        "delete": "@request.auth.id != '' && @request.auth.role = 'admin'"
+      },
+      "fields": [
+        {
+          "name": "nome",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "descricao",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "ordem",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "cor_hex",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "ativo",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "criado_por",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_atend_funis_ordem ON atendimento_funis (ordem ASC)",
+        "CREATE INDEX idx_atend_funis_ativo ON atendimento_funis (ativo)"
+      ]
+    },
+    {
+      "name": "atendimento_funil_etapas",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != '' && @request.auth.role = 'admin'",
+        "view": "@request.auth.id != '' && @request.auth.role = 'admin'",
+        "create": "@request.auth.id != '' && @request.auth.role = 'admin'",
+        "update": "@request.auth.id != '' && @request.auth.role = 'admin'",
+        "delete": "@request.auth.id != '' && @request.auth.role = 'admin'"
+      },
+      "fields": [
+        {
+          "name": "funil",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "atendimento_funis"
+        },
+        {
+          "name": "nome",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "ordem",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "cor_hex",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "descricao",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "tipo_desfecho",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["normal", "sucesso", "perda"]
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_atend_etapas_funil_ordem ON atendimento_funil_etapas (funil, ordem ASC)"
+      ]
+    },
+    {
+      "name": "atendimento_funil_cards",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != '' && @request.auth.role = 'admin'",
+        "view": "@request.auth.id != '' && @request.auth.role = 'admin'",
+        "create": "@request.auth.id != '' && @request.auth.role = 'admin'",
+        "update": "@request.auth.id != '' && @request.auth.role = 'admin'",
+        "delete": "@request.auth.id != '' && @request.auth.role = 'admin'"
+      },
+      "fields": [
+        {
+          "name": "funil",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "atendimento_funis"
+        },
+        {
+          "name": "etapa",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "atendimento_funil_etapas"
+        },
+        {
+          "name": "titulo",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "contato_nome",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "telefone",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "valor",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "ordem",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "origem",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "cliente_id",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "notas",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "historico_etapas",
+          "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "responsavel",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_atend_cards_funil_etapa ON atendimento_funil_cards (funil, etapa, ordem ASC)",
+        "CREATE INDEX idx_atend_cards_cliente ON atendimento_funil_cards (cliente_id)"
+      ]
+    },
+    {
+      "name": "sdr_triagens_log",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != \"\" && (@request.auth.role = \"admin\" || @request.auth.role = \"supervisor\")",
+        "view": "@request.auth.id != \"\" && (@request.auth.role = \"admin\" || @request.auth.role = \"supervisor\")",
+        "create": "@request.auth.id != \"\"",
+        "update": "@request.auth.id != \"\" && @request.auth.role = \"admin\"",
+        "delete": "@request.auth.id != \"\" && @request.auth.role = \"admin\""
+      },
+      "fields": [
+        {
+          "name": "cliente_nome",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "telefone",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "telefone_limpo",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "documento",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "canal",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "classificacao",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "regiao_nome",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "rota_destino",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "operador_destino",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "operador_nome",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "conversa",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "chat_conversas"
+        },
+        {
+          "name": "motivo_decisao",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "regra_aplicada",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "status_transferencia",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "conversa_resumo",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "eh_simulacao",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_sdr_triagens_created ON sdr_triagens_log (created DESC)",
+        "CREATE INDEX idx_sdr_triagens_classif ON sdr_triagens_log (classificacao)",
+        "CREATE INDEX idx_sdr_triagens_simul ON sdr_triagens_log (eh_simulacao)",
+        "CREATE INDEX idx_sdr_triagens_phone ON sdr_triagens_log (telefone_limpo)"
+      ]
+    },
+    {
+      "name": "notificacoes_enviadas",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != '' && (usuario = @request.auth.id || @request.auth.role = 'admin')",
+        "view": "@request.auth.id != '' && (usuario = @request.auth.id || @request.auth.role = 'admin')",
+        "create": "@request.auth.id != ''",
+        "update": "@request.auth.id != '' && (usuario = @request.auth.id || @request.auth.role = 'admin')",
+        "delete": "@request.auth.id != '' && (usuario = @request.auth.id || @request.auth.role = 'admin')"
+      },
+      "fields": [
+        {
+          "name": "chave_dedupe",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "tipo",
+          "type": "select",
+          "required": true,
+          "system": false,
+          "selectValues": [
+            "followup_dia",
+            "followup_atrasado",
+            "resumo_matinal",
+            "ranking_subida",
+            "ranking_conquista",
+            "cliente_devolvido"
+          ]
+        },
+        {
+          "name": "usuario",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "cliente_id",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "conversa",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "chat_conversas"
+        },
+        {
+          "name": "mensagem_id",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "dados",
+          "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        },
+        {
+          "name": "titulo",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "texto",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "lida",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "descartada",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "lida_em",
+          "type": "date",
+          "required": false,
+          "system": false
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_notif_chave_dedupe ON notificacoes_enviadas (chave_dedupe)",
+        "CREATE INDEX idx_notif_usuario_tipo ON notificacoes_enviadas (usuario, tipo)",
+        "CREATE INDEX idx_notif_created ON notificacoes_enviadas (created DESC)",
+        "CREATE INDEX `idx_notif_usuario_efemero` ON `notificacoes_enviadas` (usuario, descartada, created)"
+      ]
+    },
+    {
+      "name": "cidades_rotas",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != ''",
+        "view": "@request.auth.id != ''",
+        "create": "@request.auth.role = 'admin'",
+        "update": "@request.auth.role = 'admin'",
+        "delete": "@request.auth.role = 'admin'"
+      },
+      "fields": [
+        {
+          "name": "cidade",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "cidade_normalizada",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "uf",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "rota",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "polo",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "eh_divisa",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "ativo",
+          "type": "bool",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "observacao",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_cidades_rotas_cid_norm ON cidades_rotas (cidade_normalizada)",
+        "CREATE INDEX idx_cidades_rotas_rota ON cidades_rotas (rota)"
+      ]
+    }
+  ]
+}

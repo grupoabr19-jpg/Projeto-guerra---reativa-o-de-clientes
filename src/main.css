@@ -1,0 +1,303 @@
+/* Global styles - Theme, font, utilities, animations and global components */
+
+/* Fonte oficial Grupo ABR: Montserrat (apoio, dados, tabelas e leitura contínua) */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Remove a opção duplicada legada do desfecho no questionário dinâmico. */
+select option[value="ativo_fora_base"] ~ option[value="ativo_fora_base"] {
+  display: none;
+}
+
+@layer base {
+  :root {
+    /* Identidade Oficial Grupo ABR
+       - Azul ABR: #253575 -> 228 52% 30% (cor dominante, 60-80%)
+       - Laranja ABR: #F18800 -> 34 100% 47% (energia/ação/CTA, 10-20%)
+       - Azul Petróleo: #142758 -> 223 63% 21% (versões escuras, sidebar, contraste)
+       - Branco/Neutro: 210 20% 98% (organização e respiro)
+    */
+    --background: 210 25% 98%;
+    --foreground: 224 45% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 45% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 45% 15%;
+
+    /* Azul ABR (#253575) como Primary */
+    --primary: 228 52% 30%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Azul Petróleo (#142758) */
+    --petroleo: 223 63% 21%;
+    --petroleo-foreground: 0 0% 100%;
+
+    /* Laranja ABR (#F18800) como Accent/CTA */
+    --accent: 34 100% 47%;
+    --accent-foreground: 0 0% 100%;
+
+    --secondary: 220 25% 94%;
+    --secondary-foreground: 228 52% 25%;
+
+    --muted: 220 20% 94%;
+    --muted-foreground: 220 15% 45%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 18% 88%;
+    --input: 220 18% 88%;
+    --ring: 228 52% 30%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar oficial ABR: Azul Petróleo (#142758) negativo com texto branco */
+    --sidebar-background: 223 63% 21%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 34 100% 47%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 228 52% 30%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 224 50% 28%;
+    --sidebar-ring: 34 100% 47%;
+
+    /* Cores de Gráficos Grupo ABR: Azul dominante, Laranja condução, Variações institucionais */
+    --chart-1: 228 52% 30%; /* Azul ABR */
+    --chart-2: 34 100% 47%; /* Laranja ABR */
+    --chart-3: 223 63% 21%; /* Azul Petróleo */
+    --chart-4: 200 80% 40%; /* Azul Claro */
+    --chart-5: 152 65% 38%; /* Verde Sucesso */
+  }
+
+  .dark {
+    --background: 223 63% 14%;
+    --foreground: 210 40% 98%;
+
+    --card: 223 63% 18%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 223 63% 18%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 228 52% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --petroleo: 223 63% 21%;
+    --petroleo-foreground: 0 0% 100%;
+
+    --accent: 34 100% 47%;
+    --accent-foreground: 0 0% 100%;
+
+    --secondary: 224 45% 24%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 224 45% 24%;
+    --muted-foreground: 215 20% 65%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 224 45% 26%;
+    --input: 224 45% 26%;
+    --ring: 34 100% 47%;
+    --sidebar-background: 223 63% 16%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 34 100% 47%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 228 52% 30%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 224 50% 24%;
+    --sidebar-ring: 34 100% 47%;
+
+    --chart-1: 228 52% 45%;
+    --chart-2: 34 100% 47%;
+    --chart-3: 200 80% 50%;
+    --chart-4: 152 65% 45%;
+    --chart-5: 40 90% 55%;
+  }
+
+  /* NEVER REMOVE THIS */
+  section[aria-label='Notifications alt+T'] {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
+
+@layer utilities {
+  /* KEEP ALL THE ANIMATIONS CLASSES THAT ARE USED BELOW */
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-in-up {
+    from {
+      transform: translateY(10px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-in-down {
+    from {
+      transform: translateY(-10px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-out-up {
+    from {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-10px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-out-down {
+    from {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(10px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      transform: translateY(10px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-down {
+    from {
+      transform: translateY(-10px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes spotlight {
+    from {
+      opacity: 0;
+      transform: translate(-72%, -62%) scale(0.5);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -40%) scale(1);
+    }
+  }
+
+  .animate-accordion-down {
+    animation: accordion-down 0.2s ease-out;
+  }
+
+  .animate-accordion-up {
+    animation: accordion-up 0.2s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out;
+  }
+
+  .animate-fade-out {
+    animation: fade-out 0.5s ease-out;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out;
+  }
+
+  .animate-fade-in-down {
+    animation: fade-in-down 0.6s ease-out;
+  }
+
+  .animate-fade-out-up {
+    animation: fade-out-up 0.6s ease-out;
+  }
+
+  .animate-fade-out-down {
+    animation: fade-out-down 0.6s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.6s ease-out;
+  }
+
+  .animate-slide-down {
+    animation: slide-down 0.6s ease-out;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-spotlight {
+    animation: spotlight 2s ease forwards;
+  }
+}

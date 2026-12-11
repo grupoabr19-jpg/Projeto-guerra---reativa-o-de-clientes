@@ -1,0 +1,126 @@
+# Cidades por região/rota
+
+Fonte: mapeamento operacional em `pocketbase/migrations/0113_alinhar_organizacao_comercial.js`. Esta lista registra as cidades associadas às rotas no código atual. Não é a cópia confirmada da revisão histórica da planilha de 28/09/2026 e não inclui a classificação histórica de municípios potenciais até 100 km/limítrofes.
+
+Grafias equivalentes com e sem acento foram consolidadas; a ordem segue a sequência do mapeamento.
+
+## BRAGANÇA
+
+- BRAGANÇA PAULISTA (SP)
+- BRAGANCA (SP)
+- ATIBAIA (SP)
+- PIRACAIA (SP)
+- BOM JESUS DOS PERDÕES (SP)
+- JOANOPOLIS (SP)
+- VARGEM (SP)
+- NAZARÉ PAULISTA (SP)
+- MARIPORÃ (SP)
+- MAIRIPORÃ (SP)
+
+## JUNDIAÍ
+
+- JUNDIAÍ (SP)
+- ITATIBA (SP)
+- JARINU (SP)
+- VÁRZEA PAULISTA (SP)
+- CAMPO LIMPO (SP)
+- CAMPO LIMPO PAULISTA (SP)
+- ITUPEVA (SP)
+- CAJAMAR (SP)
+- VINHEDO (SP)
+
+## VARGINHA
+
+- VARGINHA (MG)
+- TRÊS PONTAS (MG)
+- TRÊS CORAÇÕES (MG)
+- ELOI MENDES (MG)
+- PARAGUAÇU (MG)
+- MONSENHOR PAULO (MG)
+- CAMPANHA (MG)
+- CAMBUQUIRA (MG)
+- SÃO GONÇALO (MG)
+- SÃO GONÇALO DO SAPUCAÍ (MG)
+- CAREAÇU (MG)
+- COQUEIRAL (MG)
+- SANTANA DA VARGEM (MG)
+
+## POUSO ALEGRE
+
+- POUSO ALEGRE (MG)
+- JACUTINGA (MG)
+- BORDA DA MATA (MG)
+- BUENO BRANDÃO (MG)
+- LAMBARI (MG)
+- CAXAMBU (MG)
+- SÃO LOURENÇO (MG)
+- SÃO SEBASTIÃO DA BELA VISTA (MG)
+- NATÉRCIA (MG)
+- HELIODORA (MG)
+- OURO FINO (MG)
+- BAEPENDI (MG)
+- CARMO DE MINAS (MG)
+- MONTE SIÃO (MG)
+- INCONFIDENTES (MG)
+- CONCEIÇÃO DO RIO VERDE (MG)
+
+## POÇOS DE CALDAS
+
+- POÇOS DE CALDAS (MG)
+- ALFENAS (MG)
+- MACHADO (MG)
+- CALDAS (MG)
+- SANTA RITA DE CALDAS (MG)
+- CONGONHAL (MG)
+- POÇO FUNDO (MG)
+- SILVIANÓPOLIS (MG)
+- FAMA (MG)
+- ANDRADAS (MG)
+- IPUIÚNA (MG)
+- CAMPOS GERAIS (MG)
+- IBITIURA (MG)
+- IBITIÚRA DE MINAS (MG)
+
+## ITAJUBÁ
+
+- ITAJUBÁ (MG)
+- SANTA RITA SAPUCAÍ (MG)
+- SANTA RITA DO SAPUCAÍ (MG)
+- PIRANGUINHO (MG)
+- MARIA DA FÉ (MG)
+- PEDRALVA (MG)
+- VIRGÍNIA (MG)
+- DELFIM MOREIRA (MG)
+- GONÇALVES (MG)
+- SAPUCAÍ MIRIM (MG)
+- SAPUCAÍ-MIRIM (MG)
+- SÃO BENTO (SP)
+- SÃO BENTO DO SAPUCAÍ (SP)
+- CONCEIÇÃO DOS OUROS (MG)
+- CACHOEIRA DE MINAS (MG)
+- BRASOPOLIS (MG)
+- BRAZOPOLIS (MG)
+- PARAISOPOLIS (MG)
+- SÃO JOSÉ DO ALEGRE (MG)
+- CONSOLAÇÃO (MG)
+
+## EXTREMA
+
+- EXTREMA (MG)
+- TOLEDO (MG)
+- MUNHOZ (MG)
+- PEDRA BELA (SP)
+- PINHALZINHO (SP)
+- SOCORRO (SP)
+- SERRA NEGRA (SP)
+
+## CAMBUÍ
+
+- CAMBUÍ (MG)
+- BOM REPOUSO (MG)
+- SENADOR (MG)
+- ESTIVA (MG)
+- CAMANDUCAIA (MG)
+- ITAPEVA (MG)
+- CÓRREGO DO BOM JESUS (MG)
+- MONTE VERDE (MG)
